@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/tarifs","destination":"/tarifs.html"}]}
+{"rewrites":[{"source":"/tarifs","destination":"/tarifs.html"},{"source":"/actualites","destination":"/actualites.html"}]}

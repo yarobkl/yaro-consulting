@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sample-001",
+    "date": "2026-11-28",
+    "title": "Page Actualites IA en ligne",
+    "summary": "La page de veille IA de Yaro Consulting est desormais active. Chaque jour, les dernieres avancees en intelligence artificielle y seront publiees automatiquement.",
+    "source": "Yaro Consulting",
+    "sourceUrl": "https://yaroconsulting.fr",
+    "category": "annonce",
+    "tags": ["yaro", "ia", "veille"]
+  }
+]
