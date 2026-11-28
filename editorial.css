@@ -605,3 +605,6 @@ footer {
   .automation-spotlight-cta { width:100%; }
 }
 @media (prefers-reduced-motion:reduce) { .automation-spotlight-cta { transition:none; } }
+
+/* ROI calculator */
+.yaro-sim{padding:clamp(28px,5vw,72px);background:#f5efe5;color:#302820}.yaro-sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin:28px 0}.yaro-sim-field{margin:0 0 24px}.yaro-sim-field label{display:flex;justify-content:space-between;gap:12px;font-size:14px}.yaro-sim-field input{width:100%;accent-color:#806443;margin-top:12px}.yaro-sim-results{border:1px solid #d5c6b3;padding:24px;display:grid;align-content:center;gap:8px}.yaro-sim-results strong{font-size:clamp(28px,5vw,52px);font-weight:500;line-height:1.15}.yaro-sim-results p{font-size:14px;margin:0}.yaro-sim-note{font-size:13px;max-width:780px;margin-bottom:20px}@media(max-width:700px){.yaro-sim-grid{grid-template-columns:1fr}}

@@ -2181,7 +2181,7 @@
             <div class="service-card project-card reveal">
                 <p class="service-cat" data-i18n="real3.cat">Image &amp; événementiel</p>
                 <h3 class="service-name" data-i18n="real3.name">GaspardNZ — Site &amp; application iOS</h3>
-                <figure class="project-preview">
+                <p class="section-label"><span data-i18n="sim.case">Étude de cas · Transformation digitale</span></p><p class="service-desc"><span data-i18n="sim.casebody">Site web, application iOS, parcours de contact et réservation, suivi SEO et rapports automatisés.</span></p><figure class="project-preview">
                     <img src="images/gaspardnz-ios-preview.webp" alt="Aperçu de la conception de l'application GaspardNZ sur iPhone" width="1200" height="984" loading="lazy" decoding="async">
                     <figcaption data-i18n="real3.caption">Aperçu de conception · Application iOS</figcaption>
                 </figure>
@@ -2319,6 +2319,7 @@
         </div>
     </section>
 
+    <section id="simulateur" aria-labelledby="sim-title" class="yaro-sim"><p class="section-label">YARO CONSULTING · ROI</p><h2 id="sim-title" class="services-title"><span data-i18n="sim.title">Estimez vos économies</span></h2><p><span data-i18n="sim.intro">Combien de temps pourriez-vous récupérer en automatisant vos tâches répétitives ?</span></p><div class="yaro-sim-grid"><div><div class="yaro-sim-field"><label for="sim-staff"><span data-i18n="sim.staff">Collaborateurs concernés</span> <output id="sim-staff-value" for="sim-staff">5</output></label><input id="sim-staff" type="range" min="1" max="50" step="1" value="5"></div><div class="yaro-sim-field"><label for="sim-hours"><span data-i18n="sim.hours">Heures répétitives par jour et par personne</span> <output id="sim-hours-value" for="sim-hours">2.5</output></label><input id="sim-hours" type="range" min="0.5" max="5" step="0.5" value="2.5"></div><div class="yaro-sim-field"><label for="sim-cost"><span data-i18n="sim.cost">Coût horaire en euros</span> <output id="sim-cost-value" for="sim-cost">25</output></label><input id="sim-cost" type="range" min="15" max="80" step="5" value="25"></div></div><div class="yaro-sim-results" aria-live="polite"><p><span data-i18n="sim.money">Valeur annuelle du temps récupéré</span></p><strong id="sim-money">48 125 €</strong><p><span data-i18n="sim.time">Heures récupérées par an</span></p><strong id="sim-time">1 925 h</strong></div></div><p class="yaro-sim-note"><span data-i18n="sim.note">Estimation indicative : 220 jours travaillés, 70 % du temps récupérable, hors coûts de mise en œuvre. Il ne s’agit pas d’une économie de trésorerie garantie.</span></p><a class="project-link" id="sim-cta" href="#diagnostic"><span data-i18n="sim.cta">Préparer mon diagnostic</span> →</a></section>
     <!-- DIAGNOSTIC EXPRESS (préparation locale du message, aucun envoi automatique) -->
     <section id="diagnostic" aria-labelledby="diagnosticTitle">
         <div class="diagnostic-intro reveal">
@@ -2645,6 +2646,17 @@
         // ===== Internationalisation (FR / EN / ES) =====
         const I18N = {
             en: {
+                'sim.title': "Estimate your savings",
+                'sim.intro': "How much time could you recover by automating repetitive tasks?",
+                'sim.staff': "Team members",
+                'sim.hours': "Repetitive hours per day per person",
+                'sim.cost': "Hourly cost in euros",
+                'sim.money': "Annual value of recovered time",
+                'sim.time': "Hours recovered per year",
+                'sim.note': "Illustrative estimate: 220 working days, 70% recoverable time, excluding implementation costs. Not guaranteed cash savings.",
+                'sim.cta': "Prepare my assessment",
+                'sim.case': "Case study · Digital transformation",
+                'sim.casebody': "Website, iOS app, contact and booking journey, SEO monitoring and automated reporting.",
                 'meta.title': 'Yaro Consulting | Rodrin Bakala Mouengue · Strategy & Digital Transformation',
                 'meta.desc': 'Yaro Consulting helps businesses and institutions with strategy, digital transformation, recurring-task automation and operational performance.',
                 'nav.vision': 'Vision', 'nav.expertises': 'Expertise', 'nav.realisations': 'Projects', 'nav.methode': 'Method', 'nav.contact': 'Contact', 'nav.cta': 'Start a project', 'nav.menuLabel': 'Menu',
@@ -2780,6 +2792,17 @@
                 'chat.title': 'Yaro Assistant', 'chat.status': 'Online'
             },
             es: {
+                'sim.title': "Estime sus ahorros",
+                'sim.intro': "¿Cuánto tiempo podría recuperar automatizando tareas repetitivas?",
+                'sim.staff': "Colaboradores",
+                'sim.hours': "Horas repetitivas al día por persona",
+                'sim.cost': "Coste por hora en euros",
+                'sim.money': "Valor anual del tiempo recuperado",
+                'sim.time': "Horas recuperadas al año",
+                'sim.note': "Estimación orientativa: 220 días laborables, 70 % del tiempo recuperable, sin costes de implementación. No garantiza ahorro de efectivo.",
+                'sim.cta': "Preparar mi diagnóstico",
+                'sim.case': "Caso de estudio · Transformación digital",
+                'sim.casebody': "Web, aplicación iOS, contacto y reservas, seguimiento SEO e informes automatizados.",
                 'meta.title': 'Yaro Consulting | Rodrin Bakala Mouengue · Estrategia y Transformación Digital',
                 'meta.desc': 'Yaro Consulting acompaña a empresas e instituciones en estrategia, transformación digital, automatización de tareas y rendimiento operativo.',
                 'nav.vision': 'Visión', 'nav.expertises': 'Especialidades', 'nav.realisations': 'Proyectos', 'nav.methode': 'Método', 'nav.contact': 'Contacto', 'nav.cta': 'Iniciar un proyecto', 'nav.menuLabel': 'Menú',
@@ -3242,6 +3265,8 @@
             setTimeout(() => message.focus({ preventScroll: true }), reduceMotion ? 0 : 450);
         });
 
+
+        (() => { const fields=['staff','hours','cost']; const get=k=>document.getElementById('sim-'+k); function calculate(){const values=fields.map(k=>Number(get(k).value));const locale=document.documentElement.lang||'fr';const fmt=new Intl.NumberFormat(locale,{maximumFractionDigits:1});fields.forEach((k,i)=>document.getElementById('sim-'+k+'-value').textContent=fmt.format(values[i]));const hours=values[0]*values[1]*220*0.7;get('money').textContent=new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(hours*values[2]);get('time').textContent=fmt.format(hours)+' h';} fields.forEach(k=>get(k).addEventListener('input',calculate));new MutationObserver(calculate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});calculate();get('cta').addEventListener('click',()=>{document.getElementById('diagNeed').value='Automatisation et outils métiers';const message=document.getElementById('message');const line='Simulation ROI: '+get('money').textContent+' / '+get('time').textContent;const old=message.dataset.simSummary;if(old)message.value=message.value.replace(old,'').trim();message.value=[message.value.trim(),line].filter(Boolean).join('\n');message.dataset.simSummary=line;}); })();
         // Photo réelle : une seule apparition à l'ouverture, sans boucle ni parallaxe.
         const heroBg = document.getElementById('heroBg');
         const heroImg = document.getElementById('heroImg');
