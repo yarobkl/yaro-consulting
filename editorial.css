@@ -572,3 +572,36 @@ footer {
   .hero-content { padding-right: 7rem; }
   .hero-title { font-size: 6rem; }
 }
+
+/* YARO — Accès direct aux réalisations et promesse d'automatisation (nov. 2026). */
+.hero-cta-row { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; max-width:100%; }
+.hero-cta-row .btn-primary { width:auto; min-height:52px; padding:.95rem 1.25rem; justify-content:center; letter-spacing:.07em; }
+.hero-cta-row .btn-secondary { color:var(--text); background:transparent; border:1px solid var(--accent-deep); }
+.hero-cta-row .btn-secondary:hover, .hero-cta-row .btn-secondary:active { color:#fffaf3; background:var(--accent-deep); }
+.automation-spotlight {
+  display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1.8rem;
+  padding:clamp(2.5rem, 5vw, 4.5rem) max(1.35rem, calc((100vw - 1200px) / 2));
+  color:var(--text); background:var(--paper-warm);
+  border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+}
+.automation-spotlight-copy { flex:1 1 36rem; max-width:690px; }
+.automation-spotlight h2 {
+  margin:.75rem 0 1.15rem; color:var(--text); font-family:'Cormorant Garamond', Georgia, serif;
+  font-size:clamp(2rem, 3.8vw, 3.6rem); font-weight:400; line-height:1.09; letter-spacing:-.025em;
+}
+.automation-spotlight h2 em { color:var(--accent-deep); }
+.automation-spotlight p:not(.section-label) { max-width:650px; color:var(--text-soft); font-size:.98rem; line-height:1.8; }
+.automation-spotlight-cta {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:1.5rem;
+  flex:0 0 auto; min-height:52px; padding:1rem 1.35rem;
+  background:var(--text); color:#fffaf3; text-decoration:none; font-size:.72rem;
+  font-weight:600; line-height:1.4; letter-spacing:.06em; text-transform:uppercase;
+  transition:background .2s ease, color .2s ease;
+}
+.automation-spotlight-cta:hover, .automation-spotlight-cta:active { color:#fffaf3; background:var(--accent-deep); }
+@media (max-width:430px) {
+  .hero-cta-row { width:100%; }
+  .hero-cta-row .btn-primary { width:100%; }
+  .automation-spotlight-cta { width:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .automation-spotlight-cta { transition:none; } }
